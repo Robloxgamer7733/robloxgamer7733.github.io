@@ -138,6 +138,40 @@ footer .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
 .pc-hotspot:hover,.pc-hotspot:focus-visible{background:transparent;outline:2px solid #fff;outline-offset:2px}
 .pc-hotspot:hover span,.pc-hotspot:focus-visible span{background:#c71927;border-color:#fff}
 @media(max-width:600px){.pc-hotspot span{font-size:10px;padding:6px 8px}}
+
+/* Komponenten-Beschriftungen direkt auf dem PC-Bild */
+.pc-photo{position:relative;isolation:isolate}
+.pc-photo img{pointer-events:none}
+.pc-hotspot{
+  position:absolute;display:block;width:max-content;height:auto;
+  min-width:0;min-height:0;padding:0;border:0;border-radius:8px;
+  background:transparent;box-shadow:none;z-index:10;
+}
+.pc-hotspot:after{content:none!important;display:none!important}
+.pc-hotspot span{
+  display:block;position:static;transform:none!important;opacity:1!important;
+  pointer-events:none;padding:8px 11px 8px 23px;
+  border:1px solid #ff737b;border-radius:8px;
+  background:rgba(12,13,19,.94);color:#fff;
+  font-size:12px;line-height:1.2;font-weight:900;white-space:nowrap;
+  box-shadow:0 3px 12px #000c;backdrop-filter:blur(4px);
+}
+.pc-hotspot span:before{
+  content:"";position:absolute;left:9px;top:50%;width:7px;height:7px;
+  transform:translateY(-50%);border-radius:50%;background:#ff3542;
+  box-shadow:0 0 0 3px rgba(243,41,53,.22);
+}
+.pc-hotspot{transform:translate(9px,-50%)}
+.pc-hotspot:nth-of-type(6){transform:translate(calc(-100% - 9px),-50%)}
+.pc-hotspot:hover span,.pc-hotspot:focus-visible span{
+  background:#c71927;border-color:#fff;box-shadow:0 0 0 2px #ffffff55,0 5px 16px #000d;
+}
+.pc-hotspot:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:600px){
+ .pc-hotspot span{font-size:10px;padding:6px 8px 6px 19px}
+ .pc-hotspot span:before{left:7px;width:6px;height:6px}
+}
+
 </style>
 </head>
 <body>
