@@ -32,7 +32,6 @@ h2{font-size:30px;margin:0;letter-spacing:-1px}.section-top p{margin:5px 0 0;col
 .card:hover{transform:translateY(-4px);border-color:var(--red)}
 .card-body{padding:18px}.tag{display:inline-block;color:#ff737b;background:rgba(243,41,53,.13);padding:4px 8px;border-radius:5px;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:1px}
 .card h3{margin:10px 0 6px;font-size:19px}.card p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
-.game h3{margin:0 0 4px}.game p{margin:0;color:var(--muted);font-size:13px}
 .channel{padding:32px;border-radius:17px;background:linear-gradient(110deg,#5d111a,#1b1d25 75%);border:2px solid #9c202a;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .channel h2{margin-bottom:7px}.channel p{margin:0;color:#ddd;line-height:1.55}
 .info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
@@ -45,7 +44,7 @@ h2{font-size:30px;margin:0;letter-spacing:-1px}.section-top p{margin:5px 0 0;col
 .pc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .pc-card{background:linear-gradient(145deg,#222530,#171920);border:1px solid var(--stroke);border-radius:15px;overflow:hidden;box-shadow:0 5px 0 #08090d}
 .pc-card h3{margin:0;padding:19px 20px 12px;font-size:23px}
-.pc-photo{height:280px;background:#11131a;border-top:1px solid #414653;border-bottom:1px solid #414653;overflow:hidden}
+.pc-photo{height:280px;background:#11131a;border-top:1px solid #414653;border-bottom:1px solid #414653;overflow:hidden;cursor:zoom-in}
 .pc-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 .pc-details{padding:18px 20px 22px}
 .pc-details p{color:var(--muted);font-size:14px;line-height:1.6;margin:0}
@@ -57,7 +56,8 @@ html{scroll-padding-top:90px}
 .btn{cursor:pointer}
 .btn:focus-visible,a:focus-visible{outline:3px solid #ff8b91;outline-offset:4px}
 .video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.latest-video{background:var(--panel);border:1px solid var(--stroke);border-radius:14px;overflow:hidden;min-width:0}
+.latest-video{background:var(--panel);border:1px solid var(--stroke);border-radius:14px;overflow:hidden;min-width:0;box-shadow:0 8px 26px rgba(0,0,0,.2)}
+.latest-video:first-child{grid-column:span 2}
 .latest-video iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
 .latest-video p{padding:0 14px 14px;margin:10px 0 0;color:var(--muted);font-size:13px}
 .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -67,8 +67,13 @@ html{scroll-padding-top:90px}
 .pc-specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:16px}
 .pc-spec{padding:10px 12px;border:1px solid #393d49;border-radius:8px;background:#14161d;font-size:13px;color:#d9dbe2}
 .pc-spec b{display:block;color:#ff737b;font-size:11px;text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px}
-.pc-photo img{transition:transform .35s ease}
-.pc-card:hover .pc-photo img{transform:scale(1.3)}
+.pc-photo img{transition:transform .4s ease;transform:scale(1);transform-origin:center;will-change:transform}
+.pc-photo:hover img,.pc-card:hover .pc-photo img{transform:scale(1.55)!important}
+.pc-lightbox{width:min(1100px,94vw);max-width:94vw;max-height:92vh;padding:14px;background:#151720;color:#fff;border:1px solid #555;border-radius:16px;box-shadow:0 20px 80px #000b}
+.pc-lightbox::backdrop{background:rgba(0,0,0,.88);backdrop-filter:blur(5px)}
+.pc-lightbox img{display:block;max-width:100%;max-height:78vh;width:auto;height:auto;margin:auto;object-fit:contain;border-radius:9px}
+.pc-lightbox-bar{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:4px 2px 12px;font-weight:800}
+.pc-lightbox-close{border:1px solid #555;background:#292c36;color:#fff;border-radius:8px;padding:9px 13px;font-weight:800;cursor:pointer}
 @media(max-width:760px){.stats-grid{grid-template-columns:1fr}.pc-specs{grid-template-columns:1fr}}
 .video-card{display:flex;flex-direction:column;min-height:220px;padding:22px;background:linear-gradient(145deg,#28202a,#191b23);border:1px solid #49313a;border-radius:15px;transition:transform .22s,border-color .22s,box-shadow .22s}
 .video-card:hover{transform:translateY(-6px);border-color:var(--red);box-shadow:0 12px 30px rgba(243,41,53,.13)}
@@ -79,9 +84,11 @@ html{scroll-padding-top:90px}
 .community-panel:after{content:"";position:absolute;width:220px;height:220px;right:-75px;bottom:-130px;border:24px solid rgba(243,41,53,.12);border-radius:50%;pointer-events:none}
 .community-panel>*{position:relative;z-index:1}
 .community-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 8% 18%,rgba(243,41,53,.09),transparent 34%),radial-gradient(ellipse at 92% 78%,rgba(115,28,44,.12),transparent 32%);animation:ambientGlow 12s ease-in-out infinite alternate}
+@keyframes ambientGlow{from{opacity:.55}to{opacity:1}}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
 .reveal.visible{opacity:1;transform:translateY(0)}
-@media(max-width:760px){.video-grid{grid-template-columns:1fr}.community-panel{padding:24px}}
+@media(max-width:760px){.video-grid{grid-template-columns:1fr}.latest-video:first-child{grid-column:auto}.community-panel{padding:24px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 footer{padding:26px 0;border-top:1px solid var(--stroke);color:var(--muted);font-size:13px}
@@ -106,7 +113,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
 <div class="actions"><a class="btn" href="https://www.youtube.com/@robloxgamer7733" target="_blank" rel="noopener">▶ YouTube-Kanal besuchen</a><a class="btn secondary" href="#videos">Videos entdecken</a></div>
 </div></div></div>
 <section id="videos" class="reveal"><div class="wrap">
-<div class="section-top"><div><h2>🎬 Videos & Highlights</h2><p>Roblox, Fortnite und weitere Gaming-Momente – direkt vom Kanal.</p></div><a href="https://www.youtube.com/@robloxgamer7733/videos" target="_blank" rel="noopener">Alle Uploads ansehen ↗</a></div>
+<div class="section-top"><div><h2>🎬 Videos & Highlights</h2><p>Neue Uploads erscheinen automatisch über die YouTube-Playlist.</p></div><a href="https://www.youtube.com/@robloxgamer7733/videos" target="_blank" rel="noopener">Alle Uploads ansehen ↗</a></div>
 <div class="video-grid">
 <div class="latest-video"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UUzbgORMnotxFMqa4TsmTSLQ" title="Neueste Videos von Roblox Gamer #YT" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><p>Neueste Uploads – die Playlist wird von YouTube gepflegt.</p></div>
 <a class="video-card" href="https://www.youtube.com/@robloxgamer7733/search?query=Roblox" target="_blank" rel="noopener"><div class="video-art">🧱</div><h3>Roblox-Abenteuer</h3><p>Simulatoren, Tycoons und verrückte Challenges.</p><span class="video-link">Roblox-Videos ansehen ↗</span></a>
@@ -122,8 +129,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
 <div class="section-top"><div><h2>🖥️ Meine Gaming-PCs</h2><p>Zwei Einblicke in meine Gaming-Setups.</p></div></div>
 <div class="pc-tabs"><a class="pc-tab" href="#pc1">Gaming PC 1</a><a class="pc-tab" href="#pc2">Gaming PC 2</a></div>
 <div class="pc-grid">
-<article class="pc-card" id="pc1"><h3>⚪ Gaming PC 1 – White Build</h3><div class="pc-photo"><img src="pc1.png" alt="Gaming PC 1 – weißer PC mit beleuchteten Lüftern"></div><div class="pc-details"><p><strong>Komponenten:</strong></p><div class="pc-specs"><div class="pc-spec"><b>Mainboard</b>GIGABYTE B850 EAGLE WIFI7 ICE</div><div class="pc-spec"><b>Prozessor</b>AMD Ryzen 7 9850X3D</div><div class="pc-spec"><b>Arbeitsspeicher</b>T-FORCE 32 GB DDR5-6000</div><div class="pc-spec"><b>Grafikkarte</b>XFX Radeon RX 9060 XT</div><div class="pc-spec"><b>Kühlung</b>ARCTIC Liquid Freezer III Pro 360</div></div><a class="btn" href="https://geizhals.de/wishlists/5283699" target="_blank" rel="noopener" style="margin-top:16px">Hier zu den Komponenten bei PC 1 ↗</a></div></article>
-<article class="pc-card" id="pc2"><h3>🌈 Gaming PC 2 – RGB Build</h3><div class="pc-photo"><img src="pc2.png" alt="Gaming PC 2 – RGB-Gaming-PC mit NVIDIA-Grafikkarte"></div><div class="pc-details"><p><strong>Komponenten:</strong></p><div class="pc-specs"><div class="pc-spec"><b>Mainboard</b>ASRock B550 Pro4</div><div class="pc-spec"><b>Prozessor</b>AMD Ryzen 5 5600</div><div class="pc-spec"><b>Arbeitsspeicher</b>G.Skill Trident Z Royal 32 GB DDR4-3200</div><div class="pc-spec"><b>Grafikkarte</b>NVIDIA GeForce RTX 5060 Ti</div><div class="pc-spec"><b>Kühlung</b>ARCTIC Liquid Freezer III Pro 360</div></div><a class="btn" href="https://geizhals.de/wishlists/5283700" target="_blank" rel="noopener" style="margin-top:16px">Hier zu den Komponenten bei PC 2 ↗</a></div></article>
+<article class="pc-card" id="pc1"><h3>⚪ Gaming PC 1 – White Build</h3><div class="pc-photo"><img src="pc1.png" alt="Gaming PC 1 – weißer PC mit beleuchteten Lüftern" loading="lazy" onclick="openPcImage(this)" tabindex="0" role="button" aria-label="Gaming PC 1 groß anzeigen" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPcImage(this)}"></div><div class="pc-details"><p><strong>Komponenten:</strong></p><div class="pc-specs"><div class="pc-spec"><b>Mainboard</b>GIGABYTE B850 EAGLE WIFI7 ICE</div><div class="pc-spec"><b>Prozessor</b>AMD Ryzen 7 9850X3D</div><div class="pc-spec"><b>Arbeitsspeicher</b>T-FORCE 32 GB DDR5-6000</div><div class="pc-spec"><b>Grafikkarte</b>XFX Radeon RX 9060 XT</div><div class="pc-spec"><b>Kühlung</b>ARCTIC Liquid Freezer III Pro 360</div></div><a class="btn" href="https://geizhals.de/wishlists/5283699" target="_blank" rel="noopener" style="margin-top:16px">Hier zu den Komponenten bei PC 1 ↗</a></div></article>
+<article class="pc-card" id="pc2"><h3>🌈 Gaming PC 2 – RGB Build</h3><div class="pc-photo"><img src="pc2.png" alt="Gaming PC 2 – RGB-Gaming-PC mit NVIDIA-Grafikkarte" loading="lazy" onclick="openPcImage(this)" tabindex="0" role="button" aria-label="Gaming PC 2 groß anzeigen" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPcImage(this)}"></div><div class="pc-details"><p><strong>Komponenten:</strong></p><div class="pc-specs"><div class="pc-spec"><b>Mainboard</b>ASRock B550 Pro4</div><div class="pc-spec"><b>Prozessor</b>AMD Ryzen 5 5600</div><div class="pc-spec"><b>Arbeitsspeicher</b>G.Skill Trident Z Royal 32 GB DDR4-3200</div><div class="pc-spec"><b>Grafikkarte</b>NVIDIA GeForce RTX 5060 Ti</div><div class="pc-spec"><b>Kühlung</b>ARCTIC Liquid Freezer III Pro 360</div></div><a class="btn" href="https://geizhals.de/wishlists/5283700" target="_blank" rel="noopener" style="margin-top:16px">Hier zu den Komponenten bei PC 2 ↗</a></div></article>
 </div></div></section>
 <section id="ueber-mich" class="reveal"><div class="wrap">
 <div class="section-top"><div><h2>👋 Über mich</h2><p>Schön, dass du auf meiner Website bist!</p></div></div>
@@ -142,8 +149,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
 <a class="btn" href="https://www.youtube.com/@robloxgamer7733" target="_blank" rel="noopener">Kanal öffnen ↗</a>
 </div></div></section>
 </main>
-<footer><div class="wrap"><span>© <span id="year"></span> Roblox Gamer #YT</span><span>Gaming · Challenges · Community · <a href="https://discord.gg/HzJpm6ENp" target="_blank" rel="noopener">Discord</a></span></div></footer>
+<dialog class="pc-lightbox" id="pc-lightbox" aria-label="Gaming-PC-Bild in Großansicht"><div class="pc-lightbox-bar"><span id="pc-lightbox-title">Gaming-PC</span><button class="pc-lightbox-close" type="button" onclick="document.getElementById('pc-lightbox').close()">Schließen ✕</button></div><img id="pc-lightbox-image" alt="Gaming-PC in Großansicht"></dialog>
+<footer><div class="wrap"><span>© <span id="year"></span> Roblox Gamer #YT</span><span><a href="https://www.youtube.com/@robloxgamer7733" target="_blank" rel="noopener">YouTube</a> · <a href="https://discord.gg/HzJpm6ENp" target="_blank" rel="noopener">Discord</a> · <a href="mailto:robloxgameronyt.business@gmail.com">Kontakt</a></span></div></footer>
 <script>
+function openPcImage(image){const dialog=document.getElementById('pc-lightbox');document.getElementById('pc-lightbox-image').src=image.src;document.getElementById('pc-lightbox-image').alt=image.alt;document.getElementById('pc-lightbox-title').textContent=image.alt;dialog.showModal();}
+document.getElementById('pc-lightbox').addEventListener('click',event=>{if(event.target===event.currentTarget)event.currentTarget.close();});
 document.getElementById('year').textContent=new Date().getFullYear();
 const revealItems=document.querySelectorAll('.reveal');
 if('IntersectionObserver' in window){
