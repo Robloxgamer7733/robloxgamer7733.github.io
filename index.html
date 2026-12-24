@@ -30,15 +30,8 @@ h2{font-size:30px;margin:0;letter-spacing:-1px}.section-top p{margin:5px 0 0;col
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .card{background:var(--panel);border:1px solid var(--stroke);border-radius:14px;overflow:hidden;box-shadow:0 5px 0 #08090d;transition:.18s}
 .card:hover{transform:translateY(-4px);border-color:var(--red)}
-.thumb{height:170px;display:grid;place-items:center;font-size:62px;font-weight:1000;position:relative;overflow:hidden}
-.thumb.roblox{background:linear-gradient(135deg,#3b2528,#a61e2b)}.thumb.fortnite{background:linear-gradient(135deg,#142c69,#376ce0)}.thumb.other{background:linear-gradient(135deg,#174b45,#21a38d)}
-.thumb:after{content:"";position:absolute;width:170px;height:170px;border:20px solid rgba(255,255,255,.12);transform:rotate(25deg);right:-25px;bottom:-90px}
-.thumb span{z-index:1;text-shadow:3px 4px 0 rgba(0,0,0,.4)}
 .card-body{padding:18px}.tag{display:inline-block;color:#ff737b;background:rgba(243,41,53,.13);padding:4px 8px;border-radius:5px;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:1px}
 .card h3{margin:10px 0 6px;font-size:19px}.card p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
-.games{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.game{padding:23px;background:var(--panel2);border:1px solid var(--stroke);border-radius:13px;display:flex;gap:15px;align-items:center}
-.game-icon{width:54px;height:54px;display:grid;place-items:center;background:#11131a;border-radius:12px;font-size:28px;flex-shrink:0}
 .game h3{margin:0 0 4px}.game p{margin:0;color:var(--muted);font-size:13px}
 .channel{padding:32px;border-radius:17px;background:linear-gradient(110deg,#5d111a,#1b1d25 75%);border:2px solid #9c202a;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .channel h2{margin-bottom:7px}.channel p{margin:0;color:#ddd;line-height:1.55}
@@ -94,7 +87,7 @@ html{scroll-padding-top:90px}
 footer{padding:26px 0;border-top:1px solid var(--stroke);color:var(--muted);font-size:13px}
 footer .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
 @media(max-width:900px){.navlinks{gap:12px;font-size:12px}.navlinks a:nth-child(4){display:none}}
-@media(max-width:760px){.navlinks{gap:12px;font-size:12px}.navlinks a:nth-child(3){display:none}.cards,.games,.info-grid{grid-template-columns:1fr}.hero{min-height:350px}.channel{align-items:flex-start;flex-direction:column}}
+@media(max-width:760px){.navlinks{gap:12px;font-size:12px}.navlinks a:nth-child(3){display:none}.hero{min-height:350px}.channel{align-items:flex-start;flex-direction:column}}
 @media(max-width:520px){nav{flex-wrap:wrap;padding:12px 0}.brand{font-size:17px}.navlinks{order:3;width:100%;justify-content:space-between}.navlinks a:nth-child(3),.navlinks a:nth-child(4){display:block}h1{letter-spacing:-1.5px}}
 @media(max-width:380px){.wrap{width:calc(100% - 26px)}.navlinks{font-size:11px}.btn{padding:11px 13px}}
 </style>
